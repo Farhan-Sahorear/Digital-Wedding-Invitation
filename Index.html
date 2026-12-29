@@ -1,0 +1,121 @@
+.getElementById("resetBtn"),
+      statusMsg: document.getElementById("statusMsg"),
+      fGroom: document.getElementById("fGroom"),
+      fBride: document.getElementById("fBride"),
+      fParents: document.getElementById("fParents"),
+      fDate: document.getElementById("fDate"),
+      fNikah: document.getElementById("fNikah"),
+      fWalima: document.getElementById("fWalima"),
+      fNote: document.getElementById("fNote")
+    };
+
+    function loadState() {
+      const q = new URLSearchParams(location.search);
+      const saved = JSON.parse(localStorage.getItem("biyecard_state") || "{}");
+      const state = { ...defaults, ...saved };
+      for (const k of Object.keys(defaults)) {
+        if (q.get(k)) state[k] = q.get(k);
+      }
+      return state;
+    }
+
+    let state = loadState();
+
+    function render() {
+      const isBn = state.lang === "bn";
+      document.getElementById("verse").textContent = isBn
+        ? "“আর আমি তোমাদের জোড়ায় জোড়ায় সৃষ্টি করেছি।” (সূরা আন-নাবা ৭৮:৮)"
+        : "“And We created you in pairs.” (Surah An-Naba 78:8)";
+      document.getElementById("parents").textContent = state.parents;
+      document.getElementById("couple").textContent = `${state.groom} & ${state.bride}`;
+      document.getElementById("nikahTitle").textContent = isBn ? "নিকা ও আকদ" : "Nikah Ceremony";
+      document.getElementById("walimaTitle").textContent = isBn ? "বৌভাত / রিসেপশন" : "Reception / Walima";
+      document.getElementById("nikahInfo").textContent = state.nikah;
+      document.getElementById("walimaInfo").textContent = state.walima;
+      document.getElementById("note").textContent = state.note;
+      document.getElementById("dLbl").textContent = isBn ? "দিন" : "Days";
+      document.getElementById("hLbl").textContent = isBn ? "ঘণ্টা" : "Hours";
+      document.getElementById("mLbl").textContent = isBn ? "মিনিট" : "Mins";
+      document.getElementById("sLbl").textContent = isBn ? "সেকেন্ড" : "Secs";
+      els.langBtn.textContent = isBn ? "English" : "বাংলা";
+
+      els.fGroom.value = state.groom;
+      els.fBride.value = state.bride;
+      els.fParents.value = state.parents;
+      els.fDate.value = state.date;
+      els.fNikah.value = state.nikah;
+      els.fWalima.value = state.walima;
+      els.fNote.value = state.note;
+      localStorage.setItem("biyecard_state", JSON.stringify(state));
+    }
+
+    function updateCountdown() {
+      const target = new Date(state.date).getTime();
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("d").textContent = String(d).padStart(2, "0");
+      document.getElementById("h").textContent = String(h).padStart(2, "0");
+      document.getElementById("m").textContent = String(m).padStart(2, "0");
+      document.getElementById("s").textContent = String(s).padStart(2, "0");
+    }
+
+    function syncFromInputs() {
+      state.groom = els.fGroom.value.trim() || defaults.groom;
+      state.bride = els.fBride.value.trim() || defaults.bride;
+      state.parents = els.fParents.value.trim() || defaults.parents;
+      state.date = els.fDate.value || defaults.date;
+      state.nikah = els.fNikah.value.trim() || defaults.nikah;
+      state.walima = els.fWalima.value.trim() || defaults.walima;
+      state.note = els.fNote.value.trim() || defaults.note;
+      render();
+      updateCountdown();
+    }
+
+    [els.fGroom, els.fBride, els.fParents, els.fDate, els.fNikah, els.fWalima, els.fNote]
+      .forEach(inp => inp.addEventListener("input", syncFromInputs));
+
+    els.openBtn.addEventListener("click", () => {
+      els.curtainWrap.classList.add("open");
+      setTimeout(() => els.curtainWrap.classList.add("hidden"), 1150);
+    });
+    els.replayBtn.addEventListener("click", () => {
+      els.curtainWrap.classList.remove("hidden");
+      requestAnimationFrame(() => els.curtainWrap.classList.remove("open"));
+    });
+    els.langBtn.addEventListener("click", () => {
+      state.lang = state.lang === "bn" ? "en" : "bn";
+      render();
+    });
+    els.toggleDrawer.addEventListener("click", () => els.drawer.classList.toggle("open"));
+    els.closeDrawer.addEventListener("click", () => els.drawer.classList.remove("open"));
+
+    els.saveShareBtn.addEventListener("click", async () => {
+      syncFromInputs();
+      const url = new URL(location.href);
+      for (const [k, v] of Object.entries(state)) url.searchParams.set(k, v);
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        els.statusMsg.textContent = "শেয়ারযোগ্য লিংক কপি হয়েছে! এখন WhatsApp-এ পাঠাতে পারেন।";
+      } catch {
+        els.statusMsg.textContent = url.toString();
+      }
+    });
+
+    els.resetBtn.addEventListener("click", () => {
+      state = { ...defaults };
+      localStorage.removeItem("biyecard_state");
+      history.replaceState({}, "", location.pathname);
+      render();
+      updateCountdown();
+      els.statusMsg.textContent = "ডিফল্ট উদাহরণে ফিরে এসেছে।";
+    });
+
+    render();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
