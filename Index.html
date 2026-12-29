@@ -1,121 +1,534 @@
-.getElementById("resetBtn"),
-      statusMsg: document.getElementById("statusMsg"),
-      fGroom: document.getElementById("fGroom"),
-      fBride: document.getElementById("fBride"),
-      fParents: document.getElementById("fParents"),
-      fDate: document.getElementById("fDate"),
-      fNikah: document.getElementById("fNikah"),
-      fWalima: document.getElementById("fWalima"),
-      fNote: document.getElementById("fNote")
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="R-6H6KDrApaIOBRp6T8QmW-Z4kKPDeTVJZ0G8RVSgM8" />
+  <title>Farhan Sahorear &amp; Sabiya Yeasmin — Digital Wedding Invitation</title>
+  <meta name="description" content="Islamic Nikah and Walima digital invitation card for Farhan Sahorear &amp; Sabiya Yeasmin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #091713;
+      --bg-emerald: #0f2b23;
+      --card-bg: #123329;
+      --gold: #d9b46a;
+      --gold-bright: #f2d594;
+      --text-main: #f6f1e6;
+      --text-muted: #c8d3cd;
+      --velvet-1: #3b0d18;
+      --velvet-2: #1c050b;
+      --border-gold: rgba(217, 180, 106, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #174135 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      font-family: 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(9, 23, 19, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .brand-mini {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button, .btn {
+      cursor: pointer;
+      border: 1px solid var(--border-gold);
+      background: rgba(217, 180, 106, 0.14);
+      color: var(--gold-bright);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      transition: 0.2s ease;
+    }
+
+    button:hover { background: rgba(217, 180, 106, 0.28); }
+    button.primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #16120a;
+      font-weight: 700;
+      border: none;
+    }
+
+    /* Velvet Curtain Reveal */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      pointer-events: auto;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .curtain-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--velvet-1) 0px,
+        var(--velvet-2) 22px,
+        var(--velvet-1) 44px
+      );
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.75);
+      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .curtain-overlay.open .curtain-left { transform: translateX(-100%); }
+    .curtain-overlay.open .curtain-right { transform: translateX(100%); }
+
+    .curtain-center {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .curtain-center.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .bismillah {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .open-btn {
+      margin-top: 18px;
+      padding: 13px 28px;
+      font-size: 1.05rem;
+      border-radius: 999px;
+    }
+
+    /* Main Invitation Card */
+    .container {
+      max-width: 780px;
+      margin: 28px auto 64px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(18, 51, 41, 0.96), rgba(9, 25, 20, 0.98));
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 36px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.16em;
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .couple {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 5vw, 2.9rem);
+      color: var(--gold-bright);
+      line-height: 1.25;
+      margin: 10px 0 18px;
+    }
+
+    .parents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(217, 180, 106, 0.24);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .box h3 {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .time-unit {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .time-unit strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--gold-bright);
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold-bright);
+      color: #141109;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show { opacity: 1; }
+
+    /* Customize Drawer */
+    .drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer.open { display: flex; }
+
+    .drawer-panel {
+      width: min(420px, 100%);
+      height: 100%;
+      overflow-y: auto;
+      background: #0d241d;
+      border-left: 1px solid var(--border-gold);
+      padding: 20px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text-main);
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="curtain-overlay" id="curtainOverlay">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+  </div>
+
+  <div class="curtain-center" id="curtainCenter">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <div id="curtainCouple" style="font-family:'Cinzel',serif;font-size:1.35rem;color:#f6f1e6;">
+      Farhan Sahorear &amp; Sabiya Yeasmin
+    </div>
+    <button class="primary open-btn" id="openBtn">আমন্ত্রণ খুলুন • Open</button>
+  </div>
+
+  <header class="topbar">
+    <div class="brand-mini">NIKAH INVITATION</div>
+    <div class="actions">
+      <button id="langBtn">English</button>
+      <button id="replayBtn">Replay</button>
+      <button id="shareBtn">লিংক কপি করুন • Share</button>
+      <button class="primary" id="customizeBtn">Customize</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="bismillah" style="font-size:2.1rem;">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="subtitle" id="lblInvite">Cordially Invite You To The Nikah Ceremony Of</div>
+      <h1 class="couple" id="coupleDisplay">Farhan Sahorear &amp; Sabiya Yeasmin</h1>
+      <p id="duaText" style="color:var(--text-muted);max-width:560px;margin:0 auto;">
+        With the blessings of Almighty Allah, we request the honour of your gracious presence and prayers.
+      </p>
+
+      <div class="parents-grid">
+        <div class="box">
+          <h3 id="lblGroomParents">Groom's Parents</h3>
+          <p id="groomParentsDisplay">Md Bakibul Islam &amp; Milivia Khanam</p>
+        </div>
+        <div class="box">
+          <h3 id="lblBrideParents">Bride's Parents</h3>
+          <p id="brideParentsDisplay">Sahaalam Molla &amp; Monowara Yeasmin</p>
+        </div>
+      </div>
+
+      <div class="countdown">
+        <div class="time-unit"><strong id="cdDays">00</strong><span id="lblDays">Days</span></div>
+        <div class="time-unit"><strong id="cdHours">00</strong><span id="lblHours">Hours</span></div>
+        <div class="time-unit"><strong id="cdMins">00</strong><span id="lblMins">Mins</span></div>
+        <div class="time-unit"><strong id="cdSecs">00</strong><span id="lblSecs">Secs</span></div>
+      </div>
+
+      <div class="events-grid">
+        <div class="box">
+          <h3 id="lblNikah">Nikah Ceremony</h3>
+          <p id="nikahInfo">Date &amp; Time: TBA</p>
+          <p id="nikahVenue" style="color:var(--text-muted);font-size:0.92rem;">Venue: Family Residence</p>
+        </div>
+        <div class="box">
+          <h3 id="lblWalima">Walima Reception</h3>
+          <p id="walimaInfo">Date &amp; Time: TBA</p>
+          <p id="walimaVenue" style="color:var(--text-muted);font-size:0.92rem;">Venue: Banquet / Residence</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="color:var(--gold-bright);font-size:1.1rem;">Customize Invitation</h2>
+        <button id="closeDrawerBtn">Close</button>
+      </div>
+      <div class="field"><label>Groom Name</label><input id="inGroom" /></div>
+      <div class="field"><label>Bride Name</label><input id="inBride" /></div>
+      <div class="field"><label>Groom's Parents</label><input id="inGroomParents" /></div>
+      <div class="field"><label>Bride's Parents</label><input id="inBrideParents" /></div>
+      <div class="field"><label>Event Date &amp; Time (YYYY-MM-DDTHH:MM)</label><input id="inDate" type="datetime-local" /></div>
+      <div class="field"><label>Nikah Info</label><input id="inNikah" /></div>
+      <div class="field"><label>Nikah Venue</label><input id="inNikahVenue" /></div>
+      <div class="field"><label>Walima Info</label><input id="inWalima" /></div>
+      <div class="field"><label>Walima Venue</label><input id="inWalimaVenue" /></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button class="primary" id="saveBtn" style="flex:1;">Save &amp; Copy Link</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Link copied!</div>
+
+  <script>
+    const DEFAULTS = {
+      groom: 'Farhan Sahorear',
+      bride: 'Sabiya Yeasmin',
+      groomParents: 'Md Bakibul Islam & Milivia Khanam',
+      brideParents: 'Sahaalam Molla & Monowara Yeasmin',
+      eventDate: '2027-02-14T14:00',
+      nikah: 'Nikah • 14 Feb 2027, 2:00 PM',
+      nikahVenue: 'Bhangor / Family Residence',
+      walima: 'Walima • 15 Feb 2027, 1:00 PM',
+      walimaVenue: 'Community Hall'
     };
 
-    function loadState() {
-      const q = new URLSearchParams(location.search);
-      const saved = JSON.parse(localStorage.getItem("biyecard_state") || "{}");
-      const state = { ...defaults, ...saved };
-      for (const k of Object.keys(defaults)) {
-        if (q.get(k)) state[k] = q.get(k);
+    const STORAGE_KEY = 'nikah_invite_farhan_sabiya_v1';
+    let lang = 'bn';
+
+    function loadData() {
+      const params = new URLSearchParams(window.location.search);
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) {}
+      const data = { ...DEFAULTS, ...saved };
+      for (const k of Object.keys(DEFAULTS)) {
+        if (params.get(k)) data[k] = params.get(k);
       }
-      return state;
+      return data;
     }
 
-    let state = loadState();
+    let state = loadData();
+
+    function applyLang() {
+      const isBn = lang === 'bn';
+      document.getElementById('langBtn').textContent = isBn ? 'English' : 'বাংলা';
+      document.getElementById('lblInvite').textContent = isBn
+        ? 'আন্তরিক আমন্ত্রণ • নিকাহ ও ওয়ালিমা'
+        : 'Cordially Invite You To The Nikah Ceremony Of';
+      document.getElementById('lblGroomParents').textContent = isBn ? 'বরের পিতা-মাতা' : "Groom's Parents";
+      document.getElementById('lblBrideParents').textContent = isBn ? 'কনের পিতা-মাতা' : "Bride's Parents";
+      document.getElementById('lblDays').textContent = isBn ? 'দিন' : 'Days';
+      document.getElementById('lblHours').textContent = isBn ? 'ঘণ্টা' : 'Hours';
+      document.getElementById('lblMins').textContent = isBn ? 'মিনিট' : 'Mins';
+      document.getElementById('lblSecs').textContent = isBn ? 'সেকেন্ড' : 'Secs';
+      document.getElementById('lblNikah').textContent = isBn ? 'নিকা অনুষ্ঠান' : 'Nikah Ceremony';
+      document.getElementById('lblWalima').textContent = isBn ? 'ওয়ালিমা / রিসেপশন' : 'Walima Reception';
+    }
 
     function render() {
-      const isBn = state.lang === "bn";
-      document.getElementById("verse").textContent = isBn
-        ? "“আর আমি তোমাদের জোড়ায় জোড়ায় সৃষ্টি করেছি।” (সূরা আন-নাবা ৭৮:৮)"
-        : "“And We created you in pairs.” (Surah An-Naba 78:8)";
-      document.getElementById("parents").textContent = state.parents;
-      document.getElementById("couple").textContent = `${state.groom} & ${state.bride}`;
-      document.getElementById("nikahTitle").textContent = isBn ? "নিকা ও আকদ" : "Nikah Ceremony";
-      document.getElementById("walimaTitle").textContent = isBn ? "বৌভাত / রিসেপশন" : "Reception / Walima";
-      document.getElementById("nikahInfo").textContent = state.nikah;
-      document.getElementById("walimaInfo").textContent = state.walima;
-      document.getElementById("note").textContent = state.note;
-      document.getElementById("dLbl").textContent = isBn ? "দিন" : "Days";
-      document.getElementById("hLbl").textContent = isBn ? "ঘণ্টা" : "Hours";
-      document.getElementById("mLbl").textContent = isBn ? "মিনিট" : "Mins";
-      document.getElementById("sLbl").textContent = isBn ? "সেকেন্ড" : "Secs";
-      els.langBtn.textContent = isBn ? "English" : "বাংলা";
-
-      els.fGroom.value = state.groom;
-      els.fBride.value = state.bride;
-      els.fParents.value = state.parents;
-      els.fDate.value = state.date;
-      els.fNikah.value = state.nikah;
-      els.fWalima.value = state.walima;
-      els.fNote.value = state.note;
-      localStorage.setItem("biyecard_state", JSON.stringify(state));
+      const coupleText = `${state.groom} & ${state.bride}`;
+      document.title = `${coupleText} — Digital Wedding Invitation`;
+      document.getElementById('coupleDisplay').textContent = coupleText;
+      document.getElementById('curtainCouple').textContent = coupleText;
+      document.getElementById('groomParentsDisplay').textContent = state.groomParents;
+      document.getElementById('brideParentsDisplay').textContent = state.brideParents;
+      document.getElementById('nikahInfo').textContent = state.nikah;
+      document.getElementById('nikahVenue').textContent = state.nikahVenue;
+      document.getElementById('walimaInfo').textContent = state.walima;
+      document.getElementById('walimaVenue').textContent = state.walimaVenue;
+      applyLang();
     }
 
-    function updateCountdown() {
-      const target = new Date(state.date).getTime();
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function buildShareUrl() {
+      const url = new URL(window.location.href.split('?')[0]);
+      for (const [k, v] of Object.entries(state)) {
+        url.searchParams.set(k, v);
+      }
+      return url.toString();
+    }
+
+    function openCurtain() {
+      document.getElementById('curtainOverlay').classList.add('open');
+      document.getElementById('curtainCenter').classList.add('hidden');
+      setTimeout(() => document.getElementById('curtainOverlay').classList.add('hidden'), 1100);
+    }
+
+    function replayCurtain() {
+      const ov = document.getElementById('curtainOverlay');
+      ov.classList.remove('hidden', 'open');
+      document.getElementById('curtainCenter').classList.remove('hidden');
+    }
+
+    document.getElementById('openBtn').addEventListener('click', openCurtain);
+    document.getElementById('replayBtn').addEventListener('click', replayCurtain);
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'bn' ? 'en' : 'bn';
+      applyLang();
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const link = buildShareUrl();
+      try { await navigator.clipboard.writeText(link); } catch (_) {}
+      showToast('Shareable link copied!');
+    });
+
+    const drawer = document.getElementById('drawer');
+    document.getElementById('customizeBtn').addEventListener('click', () => {
+      document.getElementById('inGroom').value = state.groom;
+      document.getElementById('inBride').value = state.bride;
+      document.getElementById('inGroomParents').value = state.groomParents;
+      document.getElementById('inBrideParents').value = state.brideParents;
+      document.getElementById('inDate').value = state.eventDate;
+      document.getElementById('inNikah').value = state.nikah;
+      document.getElementById('inNikahVenue').value = state.nikahVenue;
+      document.getElementById('inWalima').value = state.walima;
+      document.getElementById('inWalimaVenue').value = state.walimaVenue;
+      drawer.classList.add('open');
+    });
+
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => drawer.classList.remove('open'));
+
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      state = {
+        groom: document.getElementById('inGroom').value.trim() || DEFAULTS.groom,
+        bride: document.getElementById('inBride').value.trim() || DEFAULTS.bride,
+        groomParents: document.getElementById('inGroomParents').value.trim() || DEFAULTS.groomParents,
+        brideParents: document.getElementById('inBrideParents').value.trim() || DEFAULTS.brideParents,
+        eventDate: document.getElementById('inDate').value || DEFAULTS.eventDate,
+        nikah: document.getElementById('inNikah').value.trim() || DEFAULTS.nikah,
+        nikahVenue: document.getElementById('inNikahVenue').value.trim() || DEFAULTS.nikahVenue,
+        walima: document.getElementById('inWalima').value.trim() || DEFAULTS.walima,
+        walimaVenue: document.getElementById('inWalimaVenue').value.trim() || DEFAULTS.walimaVenue
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+      drawer.classList.remove('open');
+      const link = buildShareUrl();
+      try { await navigator.clipboard.writeText(link); } catch (_) {}
+      showToast('Saved & share link copied!');
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { ...DEFAULTS };
+      render();
+      drawer.classList.remove('open');
+      showToast('Reset to default');
+    });
+
+    function tickCountdown() {
+      const target = new Date(state.eventDate).getTime();
       const diff = Math.max(0, target - Date.now());
       const d = Math.floor(diff / 86400000);
       const h = Math.floor((diff % 86400000) / 3600000);
       const m = Math.floor((diff % 3600000) / 60000);
       const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById("d").textContent = String(d).padStart(2, "0");
-      document.getElementById("h").textContent = String(h).padStart(2, "0");
-      document.getElementById("m").textContent = String(m).padStart(2, "0");
-      document.getElementById("s").textContent = String(s).padStart(2, "0");
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
     }
-
-    function syncFromInputs() {
-      state.groom = els.fGroom.value.trim() || defaults.groom;
-      state.bride = els.fBride.value.trim() || defaults.bride;
-      state.parents = els.fParents.value.trim() || defaults.parents;
-      state.date = els.fDate.value || defaults.date;
-      state.nikah = els.fNikah.value.trim() || defaults.nikah;
-      state.walima = els.fWalima.value.trim() || defaults.walima;
-      state.note = els.fNote.value.trim() || defaults.note;
-      render();
-      updateCountdown();
-    }
-
-    [els.fGroom, els.fBride, els.fParents, els.fDate, els.fNikah, els.fWalima, els.fNote]
-      .forEach(inp => inp.addEventListener("input", syncFromInputs));
-
-    els.openBtn.addEventListener("click", () => {
-      els.curtainWrap.classList.add("open");
-      setTimeout(() => els.curtainWrap.classList.add("hidden"), 1150);
-    });
-    els.replayBtn.addEventListener("click", () => {
-      els.curtainWrap.classList.remove("hidden");
-      requestAnimationFrame(() => els.curtainWrap.classList.remove("open"));
-    });
-    els.langBtn.addEventListener("click", () => {
-      state.lang = state.lang === "bn" ? "en" : "bn";
-      render();
-    });
-    els.toggleDrawer.addEventListener("click", () => els.drawer.classList.toggle("open"));
-    els.closeDrawer.addEventListener("click", () => els.drawer.classList.remove("open"));
-
-    els.saveShareBtn.addEventListener("click", async () => {
-      syncFromInputs();
-      const url = new URL(location.href);
-      for (const [k, v] of Object.entries(state)) url.searchParams.set(k, v);
-      try {
-        await navigator.clipboard.writeText(url.toString());
-        els.statusMsg.textContent = "শেয়ারযোগ্য লিংক কপি হয়েছে! এখন WhatsApp-এ পাঠাতে পারেন।";
-      } catch {
-        els.statusMsg.textContent = url.toString();
-      }
-    });
-
-    els.resetBtn.addEventListener("click", () => {
-      state = { ...defaults };
-      localStorage.removeItem("biyecard_state");
-      history.replaceState({}, "", location.pathname);
-      render();
-      updateCountdown();
-      els.statusMsg.textContent = "ডিফল্ট উদাহরণে ফিরে এসেছে।";
-    });
 
     render();
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
   </script>
 </body>
 </html>
