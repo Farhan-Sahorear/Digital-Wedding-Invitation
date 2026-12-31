@@ -225,7 +225,7 @@
       <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <p class="verse" id="verse">“আর আমি তোমাদের জোড়ায় জোড়ায় সৃষ্টি করেছি।” (সূরা আন-নাবা ৭৮:৮)</p>
       <p class="parents" id="parents">মোঃ বকিবুল ইসলাম ও মিলিভিয়া খানম-এর পক্ষ থেকে আন্তরিক আমন্ত্রণ</p>
-      <h1 class="couple" id="couple">ফারহান শাহরিয়ার &amp; সবিয়া ইয়াসমিন</h1>
+      <h1 class="couple" id="couple">ফারহান শাহরিয়ার &amp; সাবিয়া ইয়াসমিন</h1>
 
       <div class="countdown" id="countdown">
         <div class="cd-item"><strong id="d">00</strong><span id="dLbl">দিন</span></div>
@@ -280,7 +280,7 @@
     const defaults = {
       lang: "bn",
       groom: "ফারহান শাহরিয়ার",
-      bride: "সবিয়া ইয়াসমিন",
+      bride: "সাবিয়া ইয়াসমিন",
       parents: "মোঃ বকিবুল ইসলাম ও মিলিভিয়া খানম-এর পক্ষ থেকে আন্তরিক আমন্ত্রণ",
       date: "2027-02-20T14:00",
       nikah: "২০ ফেব্রুয়ারি ২০২৭ • দুপুর ২:০০ — বনবিথী রিসোর্ট",
@@ -313,7 +313,7 @@
       const saved = JSON.parse(localStorage.getItem("biyecard_state") || "{}");
       const state = { ...defaults, ...saved };
       if (state.groom === "আরিয়ান") state.groom = defaults.groom;
-      if (state.bride === "সাবিয়া") state.bride = defaults.bride;
+      if (state.bride === "সবিয়া ইয়াসমিন" || state.bride === "সাবিয়া") state.bride = defaults.bride;
       if (state.parents.includes("আশরাফুল ইসলাম") || state.parents.includes("সিলিভিয়া খানম") || state.parents.includes("সিলিভিয়া খানম")) state.parents = defaults.parents;
       if (state.nikah.includes("বায়তুল নূর") || state.nikah.includes("বায়তুল নূর")) state.nikah = defaults.nikah;
       if (state.walima.includes("গ্রিন প্যালেস")) state.walima = defaults.walima;
