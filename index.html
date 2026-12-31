@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ফারহান শাহরিয়ার ও সাবিয়া ইয়াসমিন — বিয়ের নিমন্ত্রণ</title>
   <meta name="description" content="Create and share a free Digital Wedding Invitation online with BiyeCard. Customize couple names, date, venue, countdown timer, and instant shareable links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ফারহান শাহরিয়ার ও সাবিয়া ইয়াসমিন-এর বিয়ের নিমন্ত্রণ" />
+  <meta property="og:description" content="নিকা ও বিয়ের অনুষ্ঠানে আপনাকে সাদর আমন্ত্রণ।" />
   <style>
     :root {
       --bg: #071b14;
@@ -285,7 +288,7 @@
     </div>
 
     <div class="actions">
-      <button class="btn primary" id="saveShareBtn">লিংক কপি করুন (Share)</button>
+      <button class="btn primary" id="saveShareBtn">WhatsApp-এ শেয়ার করুন</button>
       <button class="btn" id="resetBtn">ডিফল্ট উদাহরণ</button>
     </div>
     <p id="statusMsg" style="margin-top:10px;color:#9ef0c2;font-size:0.9rem;"></p>
@@ -415,12 +418,28 @@
     els.saveShareBtn.addEventListener("click", async () => {
       syncFromInputs();
       const url = new URL(location.href);
-      for (const [k, v] of Object.entries(state)) url.searchParams.set(k, v);
+      url.search = "";
+      url.hash = "";
+      for (const [k, v] of Object.entries(state)) {
+        if (defaults[k] !== v) url.searchParams.set(k, v);
+      }
+      const message = `${state.groom} ও ${state.bride}-এর ডিজিটাল বিয়ের নিমন্ত্রণ\n${url.toString()}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "ডিজিটাল বিয়ের নিমন্ত্রণ", text: message, url: url.toString() });
+          els.statusMsg.textContent = "WhatsApp বা অন্য অ্যাপে শেয়ার করতে প্রস্তুত!";
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+        }
+      }
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       try {
         await navigator.clipboard.writeText(url.toString());
-        els.statusMsg.textContent = "শেয়ারযোগ্য লিংক কপি হয়েছে! এখন WhatsApp-এ পাঠাতে পারেন।";
+        els.statusMsg.textContent = "লিংক কপি হয়েছে। WhatsApp খোলা হয়েছে—পাঠাতে পারেন।";
       } catch {
-        els.statusMsg.textContent = url.toString();
+        els.statusMsg.textContent = "WhatsApp খোলা হয়েছে।";
       }
     });
 
