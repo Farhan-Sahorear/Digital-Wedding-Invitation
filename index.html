@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BiyeCard — Digital Wedding Invitation Maker</title>
+  <title>ফারহান শাহরিয়ার ও সাবিয়া ইয়াসমিন — বিয়ের নিমন্ত্রণ</title>
   <meta name="description" content="Create and share a free Digital Wedding Invitation online with BiyeCard. Customize couple names, date, venue, countdown timer, and instant shareable links." />
   <style>
     :root {
@@ -203,6 +203,20 @@
       display: flex;
       gap: 10px;
     }
+      @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff !important; color: #111 !important; min-height: auto; overflow: visible; }
+      .curtain-wrap, .topbar, .fab-wrap, .drawer { display: none !important; }
+      .container { max-width: none; margin: 0; padding: 0; }
+      .card { background: #fff !important; color: #111 !important; border: 2px solid #b88b2a; box-shadow: none; padding: 24px; }
+      .bismillah, .couple, .box h3, .cd-item strong { color: #8a6414 !important; }
+      .verse, .parents, .box p, .cd-item span, .note { color: #222 !important; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .box, .cd-item { background: #fff !important; border-color: #d6bd7d !important; break-inside: avoid; }
+      .countdown { flex-wrap: nowrap; gap: 8px; }
+      .cd-item { min-width: 0; flex: 1; padding: 8px; }
+      .cd-item strong { font-size: 1.1rem; }
+    }
   </style>
 </head>
 <body>
@@ -250,6 +264,7 @@
   </div>
 
   <div class="fab-wrap">
+    <button class="btn" id="downloadPdfBtn">PDF ডাউনলোড</button>
     <button class="btn primary" id="toggleDrawer">Customize</button>
   </div>
 
@@ -393,6 +408,7 @@
       state.lang = state.lang === "bn" ? "en" : "bn";
       render();
     });
+    document.getElementById("downloadPdfBtn").addEventListener("click", () => window.print());
     els.toggleDrawer.addEventListener("click", () => els.drawer.classList.toggle("open"));
     els.closeDrawer.addEventListener("click", () => els.drawer.classList.remove("open"));
 
