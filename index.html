@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ডিজিটাল বিয়ের নিমন্ত্রণ — উদাহরণ কার্ড</title>
+  <title>ফারহান শাহরিয়ার ও সাবিয়া ইয়াসমিন — বিয়ের নিমন্ত্রণ (উদাহরণ)</title>
   <meta name="description" content="Create and share a free Digital Wedding Invitation online with BiyeCard. Customize couple names, date, venue, countdown timer, and instant shareable links." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ডিজিটাল বিয়ের নিমন্ত্রণ — উদাহরণ কার্ড" />
+  <meta property="og:title" content="ফারহান শাহরিয়ার ও সাবিয়া ইয়াসমিন — বিয়ের নিমন্ত্রণ (উদাহরণ)" />
   <meta property="og:description" content="নিকা ও বিয়ের অনুষ্ঠানে আপনাকে সাদর আমন্ত্রণ।" />
   <style>
     :root {
@@ -297,13 +297,13 @@
   <script>
     const defaults = {
       lang: "bn",
-      groom: "বরের পূর্ণ নাম",
-      bride: "কনের পূর্ণ নাম",
-      parents: "বর ও কনের পিতা-মাতার নাম লিখুন",
-      date: "2027-03-20T14:00",
-      nikah: "২০ মার্চ ২০২৭ • দুপুর ২:০০ — নিকা অনুষ্ঠানের স্থান",
-      walima: "২১ মার্চ ২০২৭ • সন্ধ্যা ৭:০০ — রিসেপশন অনুষ্ঠানের স্থান",
-      note: "আপনাদের উপস্থিতি ও দোয়া আমাদের আনন্দের পূর্ণতা দেবে।"
+      groom: "ফারহান শাহরিয়ার",
+      bride: "সাবিয়া ইয়াসমিন",
+      parents: "মোঃ বকিবুল ইসলাম ও মিলিভিয়া খানম-এর পক্ষ থেকে আন্তরিক আমন্ত্রণ",
+      date: "2027-02-20T14:00",
+      nikah: "২০ ফেব্রুয়ারি ২০২৭ • দুপুর ২:০০ — বনবিথী রিসোর্ট",
+      walima: "২১ ফেব্রুয়ারি ২০২৭ • সন্ধ্যা ৭:০০ — জাপানিস গার্ডেন",
+      note: "আপনাদের দোয়া ও উপস্থিতি আমাদের আনন্দের পূর্ণতা দেবে।"
     };
 
     const els = {
@@ -328,9 +328,9 @@
 
     function loadState() {
       const q = new URLSearchParams(location.search);
-      if (localStorage.getItem("biyecard_example_version") !== "example-v1") {
+      if (localStorage.getItem("biyecard_example_version") !== "example-v2") {
         localStorage.removeItem("biyecard_state");
-        localStorage.setItem("biyecard_example_version", "example-v1");
+        localStorage.setItem("biyecard_example_version", "example-v2");
       }
       const saved = JSON.parse(localStorage.getItem("biyecard_state") || "{}");
       const state = { ...defaults, ...saved };
