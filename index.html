@@ -354,7 +354,7 @@
 
     let state = loadState();
 
-    function render() {
+    function render(preserveInputs = false) {
       const isBn = state.lang === "bn";
       document.getElementById("verse").textContent = isBn
         ? "“আর আমি তোমাদের জোড়ায় জোড়ায় সৃষ্টি করেছি।” (সূরা আন-নাবা ৭৮:৮)"
@@ -372,13 +372,15 @@
       document.getElementById("sLbl").textContent = isBn ? "সেকেন্ড" : "Secs";
       els.langBtn.textContent = isBn ? "English" : "বাংলা";
 
-      els.fGroom.value = state.groom === defaults.groom ? "" : state.groom;
-      els.fBride.value = state.bride === defaults.bride ? "" : state.bride;
-      els.fParents.value = state.parents === defaults.parents ? "" : state.parents;
-      els.fDate.value = state.date === defaults.date ? "" : state.date;
-      els.fNikah.value = state.nikah === defaults.nikah ? "" : state.nikah;
-      els.fWalima.value = state.walima === defaults.walima ? "" : state.walima;
-      els.fNote.value = state.note === defaults.note ? "" : state.note;
+      if (!preserveInputs) {
+        els.fGroom.value = state.groom === defaults.groom ? "" : state.groom;
+        els.fBride.value = state.bride === defaults.bride ? "" : state.bride;
+        els.fParents.value = state.parents === defaults.parents ? "" : state.parents;
+        els.fDate.value = state.date === defaults.date ? "" : state.date;
+        els.fNikah.value = state.nikah === defaults.nikah ? "" : state.nikah;
+        els.fWalima.value = state.walima === defaults.walima ? "" : state.walima;
+        els.fNote.value = state.note === defaults.note ? "" : state.note;
+      }
       localStorage.setItem("biyecard_state", JSON.stringify(state));
     }
 
@@ -396,14 +398,14 @@
     }
 
     function syncFromInputs() {
-      state.groom = els.fGroom.value.trim() || defaults.groom;
-      state.bride = els.fBride.value.trim() || defaults.bride;
-      state.parents = els.fParents.value.trim() || defaults.parents;
+      state.groom = els.fGroom.value || defaults.groom;
+      state.bride = els.fBride.value || defaults.bride;
+      state.parents = els.fParents.value || defaults.parents;
       state.date = els.fDate.value || defaults.date;
-      state.nikah = els.fNikah.value.trim() || defaults.nikah;
-      state.walima = els.fWalima.value.trim() || defaults.walima;
-      state.note = els.fNote.value.trim() || defaults.note;
-      render();
+      state.nikah = els.fNikah.value || defaults.nikah;
+      state.walima = els.fWalima.value || defaults.walima;
+      state.note = els.fNote.value || defaults.note;
+      render(true);
       updateCountdown();
     }
 
