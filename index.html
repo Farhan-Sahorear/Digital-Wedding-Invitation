@@ -328,12 +328,20 @@
 
     function loadState() {
       const q = new URLSearchParams(location.search);
-      if (localStorage.getItem("biyecard_example_version") !== "example-v2") {
+      if (localStorage.getItem("biyecard_example_version") !== "example-v3") {
         localStorage.removeItem("biyecard_state");
         localStorage.setItem("biyecard_example_version", "example-v2");
       }
       const saved = JSON.parse(localStorage.getItem("biyecard_state") || "{}");
       const state = { ...defaults, ...saved };
+      if (state.groom === "বরের পূর্ণ নাম") state.groom = defaults.groom;
+      if (state.bride === "কনের পূর্ণ নাম") state.bride = defaults.bride;
+      if (state.parents === "বর ও কনের পিতা-মাতার নাম লিখুন") state.parents = defaults.parents;
+      if (state.date === "2027-03-20T14:00" || !state.date) state.date = defaults.date;
+      if (state.nikah.includes("নিকা অনুষ্ঠানের স্থান")) state.nikah = defaults.nikah;
+      if (state.nikah === "২০ মার্চ ২০২৭ • দুপুর ২:০০ — নিকা অনুষ্ঠানের স্থান") state.nikah = defaults.nikah;
+      if (state.walima.includes("রিসেপশন অনুষ্ঠানের স্থান")) state.walima = defaults.walima;
+      if (state.walima === "২১ মার্চ ২০২৭ • সন্ধ্যা ৭:০০ — রিসেপশন অনুষ্ঠানের স্থান") state.walima = defaults.walima;
       for (const k of Object.keys(defaults)) {
         if (q.get(k)) state[k] = q.get(k);
       }
