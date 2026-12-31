@@ -183,7 +183,11 @@
       margin-top: 12px;
     }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
+    input::placeholder, textarea::placeholder {
+      color: #9fb0a7;
+      opacity: 1;
+    }
+        input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -278,13 +282,13 @@
     </div>
 
     <div class="drawer-grid">
-      <div><label>বর (Groom)</label><input id="fGroom" /></div>
-      <div><label>কনে (Bride)</label><input id="fBride" /></div>
-      <div><label>পিতা-মাতার বার্তা</label><input id="fParents" /></div>
-      <div><label>কাউন্টডাউন তারিখ ও সময়</label><input id="fDate" type="datetime-local" /></div>
-      <div><label>নিকা তথ্য</label><input id="fNikah" /></div>
-      <div><label>রিসেপশন তথ্য</label><input id="fWalima" /></div>
-      <div style="grid-column:1/-1;"><label>সমাপনী বার্তা</label><textarea id="fNote" rows="2"></textarea></div>
+      <div><label>বর (Groom)</label><input id="fGroom" placeholder="যেমন: ফারহান শাহরিয়ার" /></div>
+      <div><label>কনে (Bride)</label><input id="fBride" placeholder="যেমন: সাবিয়া ইয়াসমিন" /></div>
+      <div><label>পিতা-মাতার বার্তা</label><input id="fParents" placeholder="যেমন: মোঃ বকিবুল ইসলাম ও মিলিভিয়া খানম-এর পক্ষ থেকে" /></div>
+      <div><label>কাউন্টডাউন তারিখ ও সময়</label><input id="fDate" type="datetime-local" /><small style="display:block;color:#c8d6cf;margin-top:6px">উদাহরণ: ২০ ফেব্রুয়ারি ২০২৭ রাত ২:০০</small></div>
+      <div><label>নিকা তথ্য</label><input id="fNikah" placeholder="যেমন: ২০ ফেব্রুয়ারি ২০২৭ • দুপুর ২:০০ — বনবিথী রিসোর্ট" /></div>
+      <div><label>রিসেপশন তথ্য</label><input id="fWalima" placeholder="যেমন: ২১ ফেব্রুয়ারি ২০২৭ • সন্ধ্যা ৭:০০ — জাপানিস গার্ডেন" /></div>
+      <div style="grid-column:1/-1;"><label>সমাপনী বার্তা</label><textarea id="fNote" rows="2" placeholder="যেমন: আপনারা উপস্থিত হয়ে আমাদের আনন্দের পূর্ণতা দেবেন"></textarea></div>
     </div>
 
     <div class="actions">
@@ -328,7 +332,7 @@
 
     function loadState() {
       const q = new URLSearchParams(location.search);
-      if (localStorage.getItem("biyecard_example_version") !== "example-v3") {
+      if (localStorage.getItem("biyecard_example_version") !== "example-v4") {
         localStorage.removeItem("biyecard_state");
         localStorage.setItem("biyecard_example_version", "example-v3");
       }
@@ -368,13 +372,13 @@
       document.getElementById("sLbl").textContent = isBn ? "সেকেন্ড" : "Secs";
       els.langBtn.textContent = isBn ? "English" : "বাংলা";
 
-      els.fGroom.value = state.groom;
-      els.fBride.value = state.bride;
-      els.fParents.value = state.parents;
-      els.fDate.value = state.date;
-      els.fNikah.value = state.nikah;
-      els.fWalima.value = state.walima;
-      els.fNote.value = state.note;
+      els.fGroom.value = state.groom === defaults.groom ? "" : state.groom;
+      els.fBride.value = state.bride === defaults.bride ? "" : state.bride;
+      els.fParents.value = state.parents === defaults.parents ? "" : state.parents;
+      els.fDate.value = state.date === defaults.date ? "" : state.date;
+      els.fNikah.value = state.nikah === defaults.nikah ? "" : state.nikah;
+      els.fWalima.value = state.walima === defaults.walima ? "" : state.walima;
+      els.fNote.value = state.note === defaults.note ? "" : state.note;
       localStorage.setItem("biyecard_state", JSON.stringify(state));
     }
 
