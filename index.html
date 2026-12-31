@@ -330,7 +330,7 @@
       const q = new URLSearchParams(location.search);
       if (localStorage.getItem("biyecard_example_version") !== "example-v3") {
         localStorage.removeItem("biyecard_state");
-        localStorage.setItem("biyecard_example_version", "example-v2");
+        localStorage.setItem("biyecard_example_version", "example-v3");
       }
       const saved = JSON.parse(localStorage.getItem("biyecard_state") || "{}");
       const state = { ...defaults, ...saved };
